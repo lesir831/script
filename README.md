@@ -22,6 +22,16 @@ curl -fSSL https://s.lesir.cc/snell | bash
 curl -fSSL https://s.lesir.cc/zsh | bash
 ```
 
+**GOST 3 SOCKS5**（首次安装需要 systemd，以 root 运行）。每次查询上游最新的 3.x 稳定版，并校验当前 CPU 架构对应安装包的 SHA-256。
+
+```bash
+curl -fSSL https://s.lesir.cc/gost | bash
+```
+
+首次安装会生成随机的用户名、密码和 TCP 端口，监听所有地址并启用 SOCKS5 BIND。用 `sudo cat /etc/gost/gost.yml` 查看连接信息，用 `systemctl status gost` 查看服务。从公网连接时，请在防火墙和云安全组放行生成的 TCP 端口。
+
+再次运行时，仅当本机 GOST 3 版本较旧才替换程序。升级保留配置、端口、凭据和 systemd 单元。已运行的服务会重启以加载新版，启动检查失败时回滚；已停止的服务保持停止。独立安装的程序更新后，由原来的进程管理器重启。
+
 ## 一键安装或升级 Snell Server
 
 在使用 systemd 和 glibc 的 Linux 服务器上，从仓库目录运行：
