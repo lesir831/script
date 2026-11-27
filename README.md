@@ -1,5 +1,27 @@
 # script
 
+## 一键运行
+
+在目标 Linux 服务器的终端中，按需运行其中一条命令。
+
+**Docker Engine 和 Compose**（Debian，使用 root）。运行后输入 `1` 选择清华镜像，或输入 `2` 选择 Docker 官方源。
+
+```bash
+curl -fSSL https://s.lesir.cc/docker | bash
+```
+
+**Snell Server**（使用 systemd 和 glibc 的 Linux，使用 root）。同一条命令可用于首次安装和升级。
+
+```bash
+curl -fSSL https://s.lesir.cc/snell | bash
+```
+
+**Zsh 和 Oh My Zsh**（支持 APT、DNF 或 YUM）。请用需要配置 Zsh 的用户运行，普通用户需要 sudo 权限。
+
+```bash
+curl -fSSL https://s.lesir.cc/zsh | bash
+```
+
 ## 一键安装或升级 Snell Server
 
 在使用 systemd 和 glibc 的 Linux 服务器上，从仓库目录运行：

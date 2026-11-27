@@ -1,5 +1,10 @@
 #!/bin/bash
 
+# 通过 curl | bash 运行时，用文件描述符 3 继续读脚本，让安装过程从终端读取输入。
+if [[ -z ${BASH_SOURCE[0]} ]]; then
+    exec bash /dev/fd/3 "$@" 3<&0 </dev/tty
+fi
+
 # 颜色定义
 RED='\033[0;31m'
 GREEN='\033[0;32m'
