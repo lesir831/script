@@ -13,7 +13,7 @@ esac
 (( $# == 0 )) || die '不支持参数，请查看 --help'
 [[ $(uname -s) == Linux && $EUID == 0 ]] || die '请在 Linux 上以 root 运行'
 binary=/usr/local/bin/gost
-config=/etc/gost/gost.yml
+config=/etc/gost/gost.yaml
 unit=/etc/systemd/system/gost.service
 api=https://api.github.com/repos/go-gost/gost/releases
 download() {
@@ -216,7 +216,7 @@ if [[ $existing == true ]]; then
     exit 0
 fi
 
-python3 - "$tmp/gost.yml" <<'PY'
+python3 - "$tmp/gost.yaml" <<'PY'
 import secrets, socket, sys
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
     for _ in range(128):
@@ -246,9 +246,9 @@ installing=true
 useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /bin/false gost
 created_user=true
 install -d -m 0750 -g gost /etc/gost
-install -m 0640 -g gost "$tmp/gost.yml" "$config"
+install -m 0640 -g gost "$tmp/gost.yaml" "$config"
 mv -T -- "$stage/gost" "$binary"
-cat > "$tmp/gost.service" <<'UNIT'
+cat > "$tmp/gost.service" <<UNIT
 [Unit]
 Description=GO Simple Tunnel
 After=network.target
@@ -257,7 +257,7 @@ After=network.target
 Type=simple
 User=gost
 Group=gost
-ExecStart=/usr/local/bin/gost -C /etc/gost/gost.yml
+ExecStart=/usr/local/bin/gost -C $config
 Restart=always
 RestartSec=3
 NoNewPrivileges=yes
